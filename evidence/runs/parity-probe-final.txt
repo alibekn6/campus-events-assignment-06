@@ -1,0 +1,39 @@
+SAME | tab inside name | ["E1","Dana\tAkhmetova","1"] | code: CONFIRMED
+SAME | newline inside name | ["E1","Dana\nAkhmetova","1"] | code: CONFIRMED
+SAME | nbsp inside name | ["E1","Dana Akhmetova","1"] | code: CONFIRMED
+SAME | 40 chars | ["E1","Abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","1"] | code: CONFIRMED
+SAME | 41 chars | ["E1","Abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","1"] | code: INVALID_NAME
+SAME | kazakh letters | ["E1","Әлібек Әнуарбек","1"] | code: CONFIRMED
+SAME | apostrophe | ["E1","O'Neil","1"] | code: CONFIRMED
+SAME | curly apostrophe | ["E1","O’Neil","1"] | code: INVALID_NAME
+SAME | trailing hyphen | ["E1","Al-","1"] | code: CONFIRMED
+SAME | digit in name | ["E1","Dana2","1"] | code: INVALID_NAME
+SAME | decomposed accent | ["E1","Zoë K","1"] | code: INVALID_NAME
+SAME | emoji | ["E1","Dana 😀","1"] | code: INVALID_NAME
+SAME | seats padded | ["E1","Dana A"," 2 "] | code: CONFIRMED
+SAME | seats 02 | ["E1","Dana A","02"] | code: INVALID_SEATS
+SAME | seats fullwidth | ["E1","Dana A","２"] | code: INVALID_SEATS
+SAME | seats +1 | ["E1","Dana A","+1"] | code: INVALID_SEATS
+SAME | seats 1e0 | ["E1","Dana A","1e0"] | code: INVALID_SEATS
+SAME | dup of seed, other case | ["E1","aigerim  SADYKOVA","1"] | code: DUPLICATE
+SAME | dup turkish I | ["E1","İpek","1"] | code: CONFIRMED
+SAME | dup turkish I | ["E1","ipek","1"] | code: CONFIRMED
+SAME | dup turkish I | ["E1","i̇pek","1"] | code: INVALID_NAME
+SAME | fill E1 then waitlist x3 | ["E1","Aa Bb","3"] | code: CONFIRMED
+SAME | fill E1 then waitlist x3 | ["E1","Cc Dd","1"] | code: WAITLISTED
+SAME | fill E1 then waitlist x3 | ["E1","Ee Ff","3"] | code: WAITLISTED
+SAME | fill E1 then waitlist x3 | ["E1","Gg Hh","1"] | code: EVENT_FULL
+SAME | fill E1 then waitlist x3 | ["E1","Cc Dd","2"] | code: DUPLICATE
+SAME | E4 full, no waitlist | ["E4","Dana A","1"] | code: EVENT_FULL
+SAME | 3 seats with 2 left | ["E1","Aa Bb","1"] | code: CONFIRMED
+SAME | 3 seats with 2 left | ["E1","Cc Dd","3"] | code: WAITLISTED
+SAME | 3 seats with 2 left | ["E1","Ee Ff","2"] | code: CONFIRMED
+SAME | event id lower case | ["e1","Dana A","1"] | code: UNKNOWN_EVENT
+SAME | event id padded | ["E1 ","Dana A","1"] | code: UNKNOWN_EVENT
+SAME | event id empty | ["","Dana A","1"] | code: UNKNOWN_EVENT
+SAME | proto event id | ["__proto__","Dana A","1"] | code: UNKNOWN_EVENT
+SAME | proto event id | ["constructor","Dana A","1"] | code: UNKNOWN_EVENT
+SAME | invalid name beats unknown event | ["E9","A","9"] | code: INVALID_NAME
+SAME | same name other event | ["E1","Dana A","1"] | code: CONFIRMED
+SAME | same name other event | ["E2","Dana A","1"] | code: CONFIRMED
+differences: 0

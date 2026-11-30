@@ -1,0 +1,6 @@
+$ python3 scripts/mutation_check.py <scratch copy of code-based, final version>   # do the tests notice deliberate bugs?
+M2 link note written with innerHTML (finding R1): 1 failed | 109 passed (110) -> CAUGHT by the tests
+M1 result message written with innerHTML (finding R4): 1 failed | 109 passed (110) -> CAUGHT by the tests
+M3 table cells written with innerHTML (finding R4): 1 failed | 109 passed (110) -> CAUGHT by the tests
+M4 state saved, then a failure before the result is shown (findings R5, R6): 2 failed | 108 passed (110) -> CAUGHT by the tests
+M6 wrong "Seats left" shown for E3 only (finding R3): 2 failed | 108 passed (110) -> CAUGHT by the tests

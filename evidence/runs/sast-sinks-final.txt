@@ -1,0 +1,37 @@
+$ scripts/sast_sinks.sh   # SAST: source inspection for sinks and sources (application code, tests excluded)
+# commit: 81ee4e3
+## HTML injection sinks (innerHTML, outerHTML, insertAdjacentHTML, document.write)
+(no match)
+
+## Code execution sinks (eval, new Function, setTimeout with a string)
+(no match)
+
+## URL and navigation (location, href assignment, window.open)
+src/main.ts:116:    window.location.search,
+
+## Storage and cookies
+(no match)
+
+## Network calls
+(no match)
+
+## Secrets and keys
+(no match)
+
+## Inline event handlers and inline scripts in HTML
+(no match)
+
+## Where text reaches the page
+src/main.ts:4: * All text goes into the page through textContent / option text, never as markup
+src/main.ts:24:  cap.textContent = caption;
+src/main.ts:32:    th.textContent = h;
+src/main.ts:43:      td.textContent = String(cell);
+src/main.ts:78:    p.textContent = 'No requests yet.';
+src/main.ts:110:    eventSelect.append(new Option(`${e.id} ${e.title}`, e.id));
+src/main.ts:121:  linkNoteEl.textContent = link.notFound ? LINK_NOT_FOUND_NOTE : '';
+src/main.ts:133:    resultCode.textContent = code;
+src/main.ts:134:    resultMessage.textContent = message;
+src/main.ts:151:    linkNoteEl.textContent = '';
+src/main.ts:200:    code.textContent = UNEXPECTED_ERROR_CODE;
+src/main.ts:201:    message.textContent = UNEXPECTED_ERROR_MESSAGE;
+

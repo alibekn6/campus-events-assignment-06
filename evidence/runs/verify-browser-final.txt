@@ -1,0 +1,5 @@
+{"check": "R2 script blocked, form filled, button clicked", "button_disabled": true, "url_after_click": "http://localhost:4173/", "name_in_url": false}
+{"check": "R10 text from the link shown on the page", "note": "The event in the link was not found. Choose an event from the list.", "link_text_shown": false}
+{"check": "R1 markup in ?event=", "dialogs_opened": 0, "img_elements": 0, "markup_text_shown": false}
+{"check": "page works under its own policy", "result_code": "CONFIRMED", "console_errors": []}
+{"check": "R14 CSP meta tag in the served page", "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"}

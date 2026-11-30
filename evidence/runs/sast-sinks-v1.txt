@@ -1,0 +1,35 @@
+$ scripts/sast_sinks.sh   # SAST: source inspection for sinks and sources (application code, tests excluded)
+# commit: 6d22c72 (v1-feature)
+## HTML injection sinks (innerHTML, outerHTML, insertAdjacentHTML, document.write)
+src/main.ts:4: * All text goes into the page through textContent / option text, never innerHTML.
+
+## Code execution sinks (eval, new Function, setTimeout with a string)
+(no match)
+
+## URL and navigation (location, href assignment, window.open)
+src/main.ts:110:    window.location.search,
+
+## Storage and cookies
+(no match)
+
+## Network calls
+(no match)
+
+## Secrets and keys
+(no match)
+
+## Inline event handlers and inline scripts in HTML
+grep: repetition-operator operand invalid
+(no match)
+
+## Where text reaches the page
+src/main.ts:4: * All text goes into the page through textContent / option text, never innerHTML.
+src/main.ts:19:  cap.textContent = caption;
+src/main.ts:27:    th.textContent = h;
+src/main.ts:38:      td.textContent = String(cell);
+src/main.ts:75:    p.textContent = 'No requests yet.';
+src/main.ts:104:    eventSelect.append(new Option(`${e.id} ${e.title}`, e.id));
+src/main.ts:117:    linkNoteEl.textContent = linkEventId === null ? '' : linkNote(linkEventId);
+src/main.ts:127:    resultCode.textContent = code;
+src/main.ts:128:    resultMessage.textContent = message;
+

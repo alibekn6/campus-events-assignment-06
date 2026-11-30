@@ -1,0 +1,5 @@
+$ npm audit --omit=dev   # SCA: dependencies that reach the built page
+# commit: 6d22c72 (v1-feature), 2026-11-30 18:13:35
+found 0 vulnerabilities
+
+exit code: 0

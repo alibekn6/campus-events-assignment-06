@@ -1,0 +1,5 @@
+$ node -e ...   # what the fix suggested in R8 (NFKD + remove marks) would do to Cyrillic names
+["Зайра","Заира"] treated as the same person: true
+["Алёна","Алена"] treated as the same person: true
+["İlyas Ok","ilyas ok"] treated as the same person: true
+current code: ["İlyas Ok","ilyas ok"] same: false

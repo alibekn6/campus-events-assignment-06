@@ -1,0 +1,17 @@
+$ npm test   # unit and page tests, final version (working tree before commit)
+# commit: 6d22c72 (v1-feature), 2026-11-30 18:22:05
+
+> campus-events@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.0 <repo>/code-based
+
+
+ Test Files  5 passed (5)
+      Tests  110 passed (110)
+   Start at  18:22:06
+   Duration  741ms (environment 80%, transform 11%, tests 7%, import 2%, worker 1%)
+
+
+exit code: 0

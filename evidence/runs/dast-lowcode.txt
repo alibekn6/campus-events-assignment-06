@@ -1,0 +1,7 @@
+{"check": "?event= with markup", "dialogs_opened": 0, "img_src_x": 0, "value_shown_on_page": false, "select_shows": "Event / Select option"}
+{"check": "?event= with text", "dialogs_opened": 0, "img_src_x": 0, "value_shown_on_page": false, "select_shows": "Event / Select option"}
+{"check": "markup in name and seats", "dialogs_opened": 0, "result": "INVALID_NAME / Enter your name: 2 to 40 letters, spaces, hyphens or apostrophes.", "b_elements_with_handler": 0}
+{"check": "anonymous visitor", "edit_link_or_editor_visible": false, "sign_in_button": true, "table_download_button": false, "table_search_box": false}
+{"check": "open the editor URL without login", "landed_on": "https://app.appsmith.com/user/login"}
+{"check": "hosts contacted by the published page", "hosts": ["app.appsmith.com", "cdnjs.cloudflare.com", "connect.useparagon.com", "faro-collector-prod-us-west-0.grafana.net", "fonts.googleapis.com", "pkg.betterbugs.io"]}
+{"check": "requests are not shared between visitors", "rows_visitor_1": 3, "rows_visitor_2": 2}

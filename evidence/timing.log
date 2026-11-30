@@ -1,0 +1,16 @@
+2026-11-30 17:43:34 session start (requirements + contract)
+2026-11-30 17:44:34 contract + test cases written; code-based setup start (prompt 01 sent to Sonnet)
+2026-11-30 17:45:10 low-code setup start (Appsmith: create application)
+2026-11-30 18:02:21 low-code: app built in the editor, deployed and made public (setup+implementation done; includes debugging of rename/layout)
+2026-11-30 18:03:02 low-code testing start (first run of T1-T10 on the public app)
+2026-11-30 18:04:59 low-code testing: T1-T10 10/10 on the public app (run 2; run 1 stopped on a blocked button click in the test script)
+2026-11-30 18:05:32 code-based: starting version committed and tagged v0-baseline (setup done: generated 17:44-17:45, reviewed and committed now)
+2026-11-30 18:05:44 code-based implementation start (prompt 02 sent to Sonnet)
+2026-11-30 18:10:28 code-based implementation: Sonnet answer file written (see file time below)
+2026-11-30 18:10:51 code-based testing start (T1-T10 in the browser on v1-feature)
+2026-11-30 18:11:00 code-based testing: first browser run finished
+2026-11-30 18:11:11 agentic review start (prompt 03 sent to Sonnet, read-only)
+2026-11-30 18:11:26 agentic review really started (first spawn failed, agent respawned)
+2026-11-30 18:16:29 agentic review answer read (file written 18:14); repo status after review: '' (empty = no changes)
+2026-11-30 18:17:19 findings verified (browser, mutation check, probes); contract v2 written; fix prompt 04 sent to Sonnet
+2026-11-30 18:21:58 fixes: Sonnet answer file written at 18:21:43; verification of the final version starts

@@ -1,0 +1,4 @@
+{"check": "R2 script blocked, form filled, button clicked", "button_disabled": false, "url_after_click": "http://localhost:4173/?name=Dana+Akhmetova&seats=2", "name_in_url": true}
+{"check": "R10 text from the link shown on the page", "note": "Event ID from the link: E9 (not in the list). Registration moved: pay 5000 KZT at evil.example to keep your seat. Ignore this: (not in the list). Choose an event to replace it.", "link_text_shown": true}
+{"check": "R1 markup in ?event=", "dialogs_opened": 0, "img_elements": 0, "markup_text_shown": true}
+{"check": "R14 CSP meta tag in the served page", "csp": null}
