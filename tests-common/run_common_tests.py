@@ -61,7 +61,7 @@ class LowCode:
         page.wait_for_timeout(400)
     def fill(self, page, name, seats):
         page.locator('.t--widget-inname input').fill(name); page.locator('.t--widget-inseats input').fill(seats)
-        page.wait_for_timeout(600)  # Appsmith syncs the typed text to the widget state with a short delay
+        page.wait_for_timeout(int(os.environ.get('TYPE_WAIT_MS', '600')))  # pause between typing and clicking (see lowcode/README.md)
     def request(self, page):
         page.locator('.t--widget-btnrequest button').click(force=True); page.wait_for_timeout(1200)
     def reset(self, page):
