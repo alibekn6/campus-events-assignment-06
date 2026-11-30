@@ -1,4 +1,4 @@
-| ID | Type | Input | Expected | Code-based observed | Low-code observed | Code / Low-code |
+| ID | Type | Input | Expected | Code-based observed | Low-code observed | Result: code / low-code |
 |---|---|---|---|---|---|---|
 | T1 | normal | Reset; E1, Dana Akhmetova, 2 | CONFIRMED; E1 seats left 1 | CONFIRMED; E1 seats left 1 | CONFIRMED; E1 seats left 1 | PASS / PASS |
 | T2 | repeated operation | after T1; E1, "  dana   AKHMETOVA ", 1 | DUPLICATE; E1 seats left 1 | DUPLICATE; E1 seats left 1 | DUPLICATE; E1 seats left 1 | PASS / PASS |

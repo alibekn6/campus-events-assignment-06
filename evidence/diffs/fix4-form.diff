@@ -1,0 +1,10 @@
+-            <select id="event" name="event">
++            <select id="event">
+-            <input id="name" name="name" type="text" autocomplete="off" />
++            <input id="name" type="text" autocomplete="off" />
+-            <input id="seats" name="seats" type="text" inputmode="numeric" autocomplete="off" />
++            <input id="seats" type="text" inputmode="numeric" autocomplete="off" />
+-            <button id="request" type="submit">Request seats</button>
+-            <button id="reset" type="button" class="secondary">Reset</button>
++            <button id="request" type="submit" disabled>Request seats</button>
++            <button id="reset" type="button" class="secondary" disabled>Reset</button>

@@ -1,0 +1,37 @@
+// BEFORE (v1-feature, src/main.ts): the state is saved first, the tables are drawn outside the try
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const eventId = eventSelect.value !== '' ? eventSelect.value : (linkEventId ?? '');
+    try {
+      const { state: next, output } = submitRequest(state, {
+        eventId,
+        name: nameInput.value,
+        seats: seatsInput.value,
+      });
+      state = next;
+      showResult(output.code, output.message, output.ok);
+    } catch (err) {
+      // The state is only replaced after a successful call, so the data stays as it was.
+      console.error(err);
+      showResult(UNEXPECTED_ERROR_CODE, UNEXPECTED_ERROR_MESSAGE, false);
+    }
+    renderTables();
+  });
+
+// AFTER (v2-final, src/main.ts): everything that can fail runs first, the state is saved last
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    try {
+      // An empty value (nothing selected, e.g. after an unknown ?event=) gives UNKNOWN_EVENT.
+      const { state: next, output } = submitRequest(state, {
+        eventId: eventSelect.value,
+        name: nameInput.value,
+        seats: seatsInput.value,
+      });
+      renderTables(next);
+      showResult(output.code, output.message, output.ok);
+      state = next; // last: nothing after this can fail
+    } catch (err) {
+      showFailure(err);
+    }
+  });

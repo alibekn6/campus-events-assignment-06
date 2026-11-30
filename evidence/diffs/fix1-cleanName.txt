@@ -1,0 +1,14 @@
+// BEFORE (v1-feature, src/validation.ts)
+/** Trim and collapse runs of repeated spaces into one space. */
+export function cleanName(raw: string): string {
+  return raw.trim().replace(/ {2,}/g, ' ');
+}
+
+// AFTER (v2-final, src/validation.ts)
+/**
+ * Contract v2, C1: every run of whitespace (spaces, tabs, line breaks, no-break spaces and the other
+ * Unicode space characters matched by `\s`) becomes one space; then the result is trimmed.
+ */
+export function cleanName(raw: string): string {
+  return raw.replace(/\s+/gu, ' ').trim();
+}
