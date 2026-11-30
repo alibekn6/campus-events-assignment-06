@@ -20,10 +20,11 @@ export const UNEXPECTED_ERROR_MESSAGE = 'Something went wrong. Your request was 
 /** Code shown in the result box for an unexpected failure (not one of the eight contract codes). */
 export const UNEXPECTED_ERROR_CODE = 'ERROR';
 
-/** Hint under the event list when the link names an event ID that is not in the list. */
-export function linkNote(eventId: string): string {
-  return `Event ID from the link: ${eventId} (not in the list). Choose an event to replace it.`;
-}
+/**
+ * Fixed hint under the event list when `?event=` names an event that is not in the list.
+ * Contract v2, C5: the value from the link is never displayed, so this text does not contain it.
+ */
+export const LINK_NOT_FOUND_NOTE = 'The event in the link was not found. Choose an event from the list.';
 
 export function messageFor(code: ResultCode, d: MessageDetails): string {
   switch (code) {

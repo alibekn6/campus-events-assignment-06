@@ -5,6 +5,18 @@ describe('cleanName / nameKey', () => {
   it('trims and collapses repeated spaces', () => {
     expect(cleanName('  dana   AKHMETOVA ')).toBe('dana AKHMETOVA');
   });
+  it('C1: turns every run of whitespace (tab, line break, no-break space) into one space', () => {
+    expect(cleanName('Dana\tAkhmetova')).toBe('Dana Akhmetova');
+    expect(cleanName('Dana\u00A0Akhmetova')).toBe('Dana Akhmetova');
+    expect(cleanName('\n Dana \r\n\t\u00A0 Akhmetova\u00A0')).toBe('Dana Akhmetova');
+  });
+  it('C1: a name with a tab or a no-break space inside is valid after cleaning', () => {
+    expect(validateRequest({ eventId: 'E1', name: 'Dana\tAkhmetova', seats: '1' })).toEqual({
+      ok: true,
+      request: { eventId: 'E1', name: 'Dana Akhmetova', seats: 1 },
+    });
+    expect(nameKey('DANA\u00A0akhmetova')).toBe(nameKey('Dana Akhmetova'));
+  });
   it('nameKey ignores case and extra spaces', () => {
     expect(nameKey('  dana   AKHMETOVA ')).toBe(nameKey('Dana Akhmetova'));
   });
@@ -59,16 +71,20 @@ describe('validateRequest', () => {
   });
 });
 
-describe('parseLinkEvent', () => {
+describe('parseLinkEvent (contract C2, C5)', () => {
   const ids = ['E1', 'E2', 'E3', 'E4'];
+  it('selects the default event when there is no parameter', () => {
+    expect(parseLinkEvent('', ids, 'E1')).toEqual({ selectedId: 'E1', notFound: false });
+    expect(parseLinkEvent('?event=', ids, 'E1')).toEqual({ selectedId: 'E1', notFound: false });
+    expect(parseLinkEvent('?other=E2', ids, 'E1')).toEqual({ selectedId: 'E1', notFound: false });
+  });
   it('preselects a known event', () => {
-    expect(parseLinkEvent('?event=E2', ids)).toEqual({ selectedId: 'E2', linkId: null });
+    expect(parseLinkEvent('?event=E2', ids, 'E1')).toEqual({ selectedId: 'E2', notFound: false });
   });
-  it('keeps an unknown ID for the request and selects nothing', () => {
-    expect(parseLinkEvent('?event=E9', ids)).toEqual({ selectedId: null, linkId: 'E9' });
-  });
-  it('ignores a missing or empty parameter', () => {
-    expect(parseLinkEvent('', ids)).toEqual({ selectedId: null, linkId: null });
-    expect(parseLinkEvent('?event=', ids)).toEqual({ selectedId: null, linkId: null });
+  it('selects nothing for an unknown ID and does not return the value', () => {
+    expect(parseLinkEvent('?event=E9', ids, 'E1')).toEqual({ selectedId: null, notFound: true });
+    const r = parseLinkEvent('?event=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E', ids, 'E1');
+    expect(r).toEqual({ selectedId: null, notFound: true });
+    expect(JSON.stringify(r)).not.toContain('img');
   });
 });

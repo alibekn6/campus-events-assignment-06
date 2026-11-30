@@ -1,6 +1,7 @@
 # Feature contract: Seat request (Campus Events)
 
 One contract for both implementations (code-based and low-code). Written before either implementation.
+Version 2: five clarifications were added after the review and the comparison of the two implementations; they are listed at the end. No rule, rule order or message text was changed.
 
 ## User, problem, feature, scope
 
@@ -18,8 +19,8 @@ One contract for both implementations (code-based and low-code). Written before 
 
 | Input | Type | Valid values |
 |---|---|---|
-| `eventId` | choice from the event list; `?event=E2` in the link preselects an event. If the ID from the link is not in the list, no event is selected and the ID from the link is used for the request until the user chooses an event | `E1`, `E2`, `E3`, `E4` |
-| `name` | free text | after trimming and collapsing repeated spaces: 2 to 40 characters, first character a letter, then only letters, spaces, hyphens `-` or apostrophes `'` |
+| `eventId` | choice from the event list. When the page opens, `E1` is selected; `?event=E2` in the link preselects that event instead. If the ID from the link is not in the list, no event is selected and a request gives `UNKNOWN_EVENT` until the user chooses an event. The value from the link is never displayed on the page | `E1`, `E2`, `E3`, `E4` |
+| `name` | free text | after cleaning (trim; every run of whitespace characters, including tabs, line breaks and no-break spaces, becomes one space): 2 to 40 characters, first character a letter, then only letters, spaces, hyphens `-` or apostrophes `'` |
 | `seats` | free text | after trimming: exactly one digit `1`, `2` or `3` |
 
 ## Output
@@ -27,7 +28,7 @@ One contract for both implementations (code-based and low-code). Written before 
 | Field | Type | Meaning |
 |---|---|---|
 | `ok` | boolean | `true` only for `CONFIRMED` and `WAITLISTED` |
-| `code` | one of the eight codes below | machine-readable result |
+| `code` | one of the eight codes below, or `ERROR` for an unexpected failure | machine-readable result |
 | `message` | text | shown to the user, exactly as in the table below |
 | `seatsLeft` | number or `null` | seats left for the event after the request (`null` when the event is unknown or the input is invalid) |
 | `waitlistPosition` | number or `null` | position on the waiting list, only for `WAITLISTED` |
@@ -59,7 +60,8 @@ A rejected request changes nothing: no seat is taken and nothing is added to the
 - `{name}` is the cleaned name (trimmed, repeated spaces collapsed), `{event}` is the event title.
 - A request is never confirmed in part: 3 seats requested with 2 left goes to rule 7 or 8.
 - Seats left = capacity − sum of confirmed seats. Waitlisted requests do not take seats.
-- Unexpected failure of the rule code: the page shows `Something went wrong. Your request was not saved.` and the data stays as it was.
+- Unexpected failure of the rule code or of the page: the page shows the code `ERROR` and the message `Something went wrong. Your request was not saved.`, and the data and the tables stay as they were.
+- Reset restores the sample data, clears the result and clears the name and seats fields. It does not change the selected event.
 
 ## Acceptance criteria
 
@@ -71,3 +73,14 @@ A rejected request changes nothing: no seat is taken and nothing is added to the
 | AC4 | The same person asking again for the same event (any letter case, extra spaces) gets `DUPLICATE`; seats left and the list do not change. |
 | AC5 | A closed event gives `EVENT_CLOSED` and an unknown event ID (for example a link with `?event=E9`) gives `UNKNOWN_EVENT`; the page keeps working afterwards. |
 | AC6 | Reset restores the sample data, and repeating the same sequence of requests after Reset gives the same answers. |
+
+## Clarifications added in version 2
+
+| # | Clarification | Why |
+|---|---|---|
+| C1 | Name cleaning turns every run of whitespace (not only spaces) into one space | The two implementations disagreed on a name with a tab or a no-break space inside |
+| C2 | `E1` is selected when the page opens without `?event=` | The two implementations had different defaults |
+| C3 | Reset also clears the name and seats fields | The two implementations disagreed |
+| C4 | An unexpected failure has the code `ERROR`; data and tables stay as they were | The contract gave the message but no code (review finding R13) |
+| C5 | The value of `?event=` is never displayed | Review findings R1 and R10 |
+
